@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1c140f;
+  color: #f4e9d8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text selection */
+::selection {
+  background: #c9a227;
+  color: #1c140f;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #1c140f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7a1712, #c9a227);
+  border-radius: 8px;
+}
+
+@layer components {
+  .text-gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      #c9a227 0%,
+      #e8c766 25%,
+      #fff2c8 50%,
+      #e8c766 75%,
+      #c9a227 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .hairline-gold {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #c9a227 20%,
+      #e8c766 50%,
+      #c9a227 80%,
+      transparent 100%
+    );
+  }
+}
+
+/* Hide scrollbar on horizontal tab strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
